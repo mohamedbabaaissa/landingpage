@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Lab | Gaming gear delivered across Algeria</title>
+<meta name="description" content="Order headsets, controllers, keyboards and mice from Game Lab. Delivery across Algeria.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><a href="#top" aria-label="Game Lab home"><img src="img/logo.webp" alt="Game Lab" width="92" height="52"></a>
+<nav><a href="#details">Details</a><a href="#why">Why us</a><a class="btn small" href="#order">Order Now</a></nav></header>
+<main id="top">
+<section class="hero">
+  <div class="intro">
+    <h1>Welcome to<br>the <em>Game Lab</em></h1>
+    <p class="tag">Your new destination for gaming gear.</p>
+    <div aria-live="polite">
+      <h2 data-p="name"></h2>
+      <p data-p="description"></p>
+      <ul class="ticks" data-p="benefits"></ul>
+      <p class="price" data-p="price"></p>
+    </div>
+    <a class="btn" href="#order">Order Now</a>
+  </div>
+  <div class="stage">
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <img class="product" data-p="image" alt="" fetchpriority="high">
+    <p class="script" aria-hidden="true">Game On!</p>
+  </div>
+  <div class="picker" role="group" aria-label="Choose a product"></div>
+</section>
+<section id="details" class="details">
+  <div class="shot"><img data-p="image2" alt="" loading="lazy"></div>
+  <div>
+    <h2 data-p="name2"></h2>
+    <p data-p="description2"></p>
+    <h3>Features</h3><ul class="ticks" data-p="features"></ul>
+    <h3>Why you’ll like it</h3><ul class="ticks" data-p="benefits2"></ul>
+    <h3>Specifications</h3><dl data-p="specs"></dl>
+  </div>
+</section>
+<section id="why" class="why"><h2>Why choose us</h2><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg><h3>Quality guarantee</h3><p>We check your item before it leaves. If something is wrong on arrival, contact us and we will put it right.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg><h3>Fast delivery</h3><p>Orders are sent to all wilayas as soon as you confirm them on the phone.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h4v5H4zM16 14h4v5h-4zM18 19c0 2-2 2-5 2"/></svg><h3>Customer support</h3><p>A real person calls you, and you can ask anything before the order ships.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg><h3>Easy ordering</h3><p>One short form. No account and no online payment on this page.</p></li></ul></section>
+<section id="order" class="order">
+  <div class="summary">
+    <h2>Order in one minute</h2>
+    <p>Fill in your details. We call you to confirm the product, price and delivery before anything ships.</p>
+    <figure><img data-p="image3" alt="" loading="lazy"><figcaption><strong data-p="name3"></strong><span class="price" data-p="price2"></span></figcaption></figure>
+  </div>
+  <div class="panel">
+    <form id="orderForm" novalidate>
+      <div class="field"><label for="product">Product</label><select id="product" name="product"></select><p class="err" id="product-err"></p></div><div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name" maxlength="80" required aria-describedby="fullName-err"><p class="err" id="fullName-err"></p></div><div class="row"><div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="0551 23 45 67" required aria-describedby="phone-err"><p class="err" id="phone-err"></p></div><div class="field"><label for="email">Email <span>(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="email-err"><p class="err" id="email-err"></p></div></div><div class="row"><div class="field"><label for="wilaya">Wilaya</label><select id="wilaya" name="wilaya" required aria-describedby="wilaya-err"><option value="">Choose your wilaya</option></select><p class="err" id="wilaya-err"></p></div><div class="field"><label for="commune">Commune or city</label><input id="commune" name="commune" autocomplete="address-level2" maxlength="60" required aria-describedby="commune-err"><p class="err" id="commune-err"></p></div></div><div class="field"><label for="address">Full delivery address</label><textarea id="address" name="address" rows="3" autocomplete="street-address" maxlength="250" required aria-describedby="address-err"></textarea><p class="err" id="address-err"></p></div>
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div id="alert" class="alert" role="alert" hidden></div>
+      <button class="btn wide" id="submit" type="submit"><span class="spin" aria-hidden="true"></span><span class="label">Confirm My Order</span></button>
+      <p class="note">We only use your details to process and deliver this order.</p>
+    </form>
+    <div id="success" class="success" tabindex="-1" hidden>
+      <p class="script">Game On!</p>
+      <h3>Your order has been received</h3>
+      <p>Order number <strong id="orderId"></strong></p>
+      <ol><li>Keep your phone nearby. We will call you to confirm.</li><li>We prepare your item and send it to your address.</li><li>Check the package when it arrives.</li></ol>
+      <button class="btn ghost" id="again" type="button">Place another order</button>
+    </div>
+    <noscript><p>Please turn on JavaScript to place an order.</p></noscript>
+  </div>
+</section>
+</main>
+<footer><img src="img/logo.webp" alt="" width="70" height="40"><p>Game Lab. Gaming gear, delivered across Algeria.</p></footer>
+</body>
+</html>

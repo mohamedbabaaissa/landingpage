@@ -1,0 +1,9 @@
+{
+  "name": "gamelab-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test": "node test/e2e.mjs"
+  }
+}
